@@ -91,6 +91,15 @@ set(hip_files
   __clang_hip_runtime_wrapper.h
   )
 
+set(cuda_compat_files
+  cuda_compat/__clang_cuda_compat_runtime_wrapper.h
+  cuda_compat/cuda.h
+  cuda_compat/cuda_runtime.h
+  cuda_compat/cuda_runtime_api.h
+  cuda_compat/device_launch_parameters.h
+  cuda_compat/vector_types.h
+  )
+
 set(hlsl_h
   hlsl.h
   )
@@ -488,7 +497,8 @@ endfunction(clang_generate_header)
 foreach( f ${files} ${cuda_wrapper_files} ${cuda_wrapper_bits_files}
            ${cuda_wrapper_utility_files} ${ppc_wrapper_files} ${openmp_wrapper_files}
            ${zos_wrapper_files} ${hlsl_files} ${llvm_libc_wrapper_files}
-           ${llvm_offload_wrapper_files} ${gpu_hip_wrapper_files})
+           ${llvm_offload_wrapper_files} ${gpu_hip_wrapper_files}
+           ${cuda_compat_files})
   copy_header_to_output_dir(${CMAKE_CURRENT_SOURCE_DIR} ${f})
 endforeach( f )
 
@@ -610,6 +620,7 @@ add_header_target("aarch64-resource-headers" "${aarch64_only_files};${aarch64_on
 add_header_target("cuda-resource-headers" "${cuda_files};${cuda_wrapper_files};${cuda_wrapper_bits_files};${cuda_wrapper_utility_files}")
 add_header_target("hexagon-resource-headers" "${hexagon_files}")
 add_header_target("hip-resource-headers" "${hip_files}")
+add_header_target("cuda-compat-resource-headers" "${cuda_compat_files}")
 add_header_target("loongarch-resource-headers" "${loongarch_files}")
 add_header_target("mips-resource-headers" "${mips_msa_files}")
 add_header_target("ppc-resource-headers" "${ppc_files};${ppc_wrapper_files}")
@@ -682,6 +693,11 @@ install(
 install(
   FILES ${gpu_hip_wrapper_files}
   DESTINATION ${header_install_dir}/hip_wrappers/hip
+  COMPONENT clang-resource-headers)
+
+install(
+  FILES ${cuda_compat_files}
+  DESTINATION ${header_install_dir}/cuda_compat
   COMPONENT clang-resource-headers)
 
 install(
